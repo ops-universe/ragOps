@@ -51,6 +51,13 @@ node src/benchmark.mjs
 node src/serve-dashboard.mjs
 ```
 
+The benchmark emits a synthetic corpus fingerprint, ranked chunk IDs, and
+precision and recall for each chunk size and retrieval strategy. Run
+`node --test tests/benchmark-cli.test.mjs` to check rank stability across
+independent processes. The offline hash embedder derives its vectors from the
+input tokens, so this measures repeatability and a lexical baseline. It does
+not estimate the retrieval quality of a trained embedding model.
+
 ## Configuration
 
 CLI syntax: `node src/cli.mjs ROOT QUERY FILE [FILE...]`. Use trusted roots; the dashboard listens at http://127.0.0.1:4178. Role switching is simulated filtering, not authentication. No provider keys are required for offline examples.
